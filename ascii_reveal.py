@@ -145,7 +145,8 @@ def export_ascii_txt(idx: np.ndarray, ramp: str, out_path: str):
 
 def main():
     p = argparse.ArgumentParser(description="High-speed ASCII art & draw-in animation for any image or video.")
-    p.add_argument("source", nargs="?", default="examples/eyes.jpg", help="Path to any image or video file")
+    default_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "examples", "eyes.jpg")
+    p.add_argument("source", nargs="?", default=default_src, help="Path to any image or video file")
     p.add_argument("--cols", type=int, default=110, help="ASCII characters per row (default: 110)")
     p.add_argument("--font-size", type=int, default=11, help="Font size in px (default: 11)")
     p.add_argument("--intro", type=float, default=4.0, help="Draw-in reveal duration in seconds (default: 4.0)")
