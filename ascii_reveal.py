@@ -184,6 +184,9 @@ def main():
 
     clock = pygame.time.Clock()
     start = pygame.time.get_ticks()
+    paused = False
+    paused_at = 0
+    f_idx = 0
     settled = False
     running = True
 
@@ -196,9 +199,19 @@ def main():
                     running = False
                 elif e.key == pygame.K_r:
                     start = pygame.time.get_ticks()
+                    paused = False
                     settled = False
+                elif e.key == pygame.K_SPACE:
+                    if not paused:
+                        paused = True
+                        paused_at = pygame.time.get_ticks()
+                    else:
+                        start += pygame.time.get_ticks() - paused_at
+                        paused = False
+                elif e.key == pygame.K_s:
+                    export_ascii_txt(frames[f_idx], ramp, "ascii-reveal-snapshot.txt")
 
-        if is_static and settled:
+        if paused or (is_static and settled):
             clock.tick(30)
             continue
 

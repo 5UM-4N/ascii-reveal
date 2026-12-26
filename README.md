@@ -38,7 +38,7 @@ python3 ascii_reveal.py path/to/clip.mp4 --color --theme mono
 python3 ascii_reveal.py path/to/logo.png --invert --export out.txt
 ```
 
-Press **`R`** anytime to replay the draw-in animation, or **`Esc`** to quit.
+Press **`R`** anytime to replay the draw-in animation, **`Space`** to pause/resume, **`S`** to save the current frame as `ascii-reveal-snapshot.txt`, or **`Esc`** to quit.
 
 ## Attribution
 
